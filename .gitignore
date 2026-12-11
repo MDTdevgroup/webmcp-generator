@@ -1,0 +1,4 @@
+.env*
+sample_code/*
+node_modules
+traces

@@ -1,0 +1,37 @@
+{
+  "name": "webmcp-playground",
+  "version": "1.0.0",
+  "description": "Proof-of-concept for scraping Peebles Pulse and generating client-side WebMCP tools",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "explore": "node --env-file=.env src/cli-explore.js",
+    "example:agent": "node --env-file=.env examples/scraper-agent.js",
+    "build:webmcp": "node -e \"import('./src/generator/buildBundle.js').then(m => m.buildBundleFile('generated/discovered-capabilities.json', 'generated/pulse.webmcp.js'))\"",
+    "webmcpify": "node src/cli-webmcpify.js",
+    "extract": "node src/index.js",
+    "generate": "node src/index.js",
+    "test": "node --test test/webmcp.test.js",
+    "test:evals": "node --test test/capability-evals.test.js",
+    "test:playwright": "playwright test test/playwright-harness.spec.js"
+  },
+  "keywords": [
+    "webmcp",
+    "model-context-protocol",
+    "playwright",
+    "browser-tools",
+    "pulse"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@opentelemetry/auto-instrumentations-node": "^0.81.2",
+    "@opentelemetry/exporter-trace-otlp-proto": "^0.223.2",
+    "@opentelemetry/sdk-node": "^0.223.2",
+    "@peebles-group/agentlib-js": "file:../agentlib",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2"
+  }
+}
