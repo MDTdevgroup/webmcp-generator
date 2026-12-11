@@ -1,4 +1,4 @@
-# WebMCP Playground
+# WebMCP Generator
 
 A proof-of-concept **Codebase-to-WebMCP compiler and test harness** built with [`@peebles-group/agentlib-js`](../agentlib). It explores a frontend repository to discover client-side capabilities, compiles them into a browser-executable adapter conforming to the [Chrome/W3C WebMCP Imperative API](https://developer.chrome.com/docs/ai/webmcp/imperative-api) (`document.modelContext.registerTool`), and verifies them end-to-end with a Playwright-bridged consumer agent.
 
